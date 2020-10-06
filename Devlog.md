@@ -1,5 +1,16 @@
+<details><summary>2020. 10. 06.</summary><blockquote>
+
+- 프로젝트 관리방법을 협의함.
+- 팀원 모두 RFC 분석작업 시작. 
+
+
+</blockquote></details>
+
+
 <details><summary>2020. 10. 05.</summary><blockquote>
 
+본격적으로 프로젝트를 시작하기에 앞서 subject를 함께 분석함.
+분석한 것을 토대로 학습해야할 내용을 정리하였고, 기본적인 github Projects 사용방법을 협의함.
   
 sanam
 - 헤더정리
