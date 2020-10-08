@@ -1,3 +1,13 @@
+<details><summary>2020. 10. 08.</summary><blockquote>
+
+- 문제) timeout에 적정한 값은? 
+- 해결) 
+
+- 문제) 매크로함수도 직접 구현해야하는가?
+- 해결) 직접 구현해야한다.
+
+
+</blockquote></details>
 <details><summary>2020. 10. 06.</summary><blockquote>
 
 - 프로젝트 관리방법을 협의함.
