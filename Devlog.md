@@ -43,12 +43,16 @@ iwoo
 </blockquote></details>
 
 <details><summary>2020. 10. 13.</summary><blockquote>
+
 init_servers
+
 서버제너레이터생성자(서버매니저 자기자신을 넣음)
+
 기존 -> convertFileToString(config_file_path) -> convertFileToStringVector (설정 파일이 들어오면 한줄한줄을 스트링으로 만들고 벡터화시킴)
 - 명세서에도 반영되어있음.
 
 -> config_file_path 를 const char *로 변경
+
 -> 생성자에서도 조금 바뀜. 생성자: 초기화시 스트링 변환 없이 config_path만 넣ㅇ어줌
 
 isValidConfigFile은 아직 하지 않았음.
