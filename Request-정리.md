@@ -55,7 +55,7 @@ HTTP/1.1 에서 사용할 수 있는 메소드부터 살펴보자
 |CONNECT|프록시에의 터널링 요구|
 
 
-- GET 리퀘스트 URI로 식별된 리소스를 가져올 수 있도록 한다. 서버는 Response 시에 리소스가 텍스트이면 그대로 반환, CGI와 같은 프로그램이면 실행한 결과를 돌려준다. (너가 갖고있는 걸 내놔!)
+- GET 리퀘스트 URI로 식별된 리소스를 가져올 수 있도록 한다. 서버는 Response 시에 리소스가 텍스트이면 그대로 반환, CGI와 같은 프로그램이면 실행한 결과를 돌려준다. `너가 갖고있는 걸 내놔!`
   ```
   1.
     GET /index.html HTTP/1.1
@@ -67,14 +67,14 @@ HTTP/1.1 에서 사용할 수 있는 메소드부터 살펴보자
     If-Modified-Since: Thu. 12 Jul 2012 07:30:0 GMT
   ```
 
-- POST 엔티티를 전송하기 위해 사용한다. (정보를 알려줄게!)
+- POST 엔티티를 전송하기 위해 사용한다. `정보를 알려줄게!`
   ```
   POST /submit.cgi HTTP/1.1
   Host: www.hackr.jp
   Content-Length: 1560 # 1560 바이트 데이터
   ```
 
-- PUT 파일을 전송하기 위해 사용. ftp와 같이 리퀘스트에 포함된 엔티티를 리퀘스트 URI로 지정한 곳에 보존하도록 요구한다. (이 파일을 줄게!)
+- PUT 파일을 전송하기 위해 사용. ftp와 같이 리퀘스트에 포함된 엔티티를 리퀘스트 URI로 지정한 곳에 보존하도록 요구한다. `이 파일을 줄게!`
   ```
   PUT /example.html HTTP/1.1
   Host: www.hackr.jp
@@ -82,32 +82,32 @@ HTTP/1.1 에서 사용할 수 있는 메소드부터 살펴보자
   Content-Length: 1560
   ```
 
-- HEAD 메세지의 헤더(body는 x)만을 취득하기 위해 사용한다. 보통 URI의 유효성과 리소스 갱신 시간을 확인하기 위해 사용함. (그 정보가 유효한지 알려줘!)
+- HEAD 메세지의 헤더(body는 x)만을 취득하기 위해 사용한다. 보통 URI의 유효성과 리소스 갱신 시간을 확인하기 위해 사용함. `그 정보가 유효한지 알려줘!`
   ```
   HEAD /index.html HTTP/1.1
   Host: www.hackr.jp
   ```
 
-- DELETE 파일을 삭제하기 위해 사용한다. PUT과 반대로 작동. (그 파일 지워!)
+- DELETE 파일을 삭제하기 위해 사용한다. PUT과 반대로 작동. `그 파일 지워!`
   ```
   DELETE /example.html HTTP/1.1
   Host: www.hackr.jp
   ```
 
-- OPTIONS 제공하는 메소드가 무엇인지 파악하기 위해 사용 (어떤 명령이면 들어줄래?)
+- OPTIONS 제공하는 메소드가 무엇인지 파악하기 위해 사용 `어떤 명령이면 들어줄래?`
   ```
   OPTIONS * HTTP/1.1
   Host: www.hackr.jp
   ```
 
-- TRACE Web서버에 접속해서 자신에게 통신을 되돌려 받는 루프백을 발생시킨다. 보통 Max-Forwards 헤더 필드를 추가한다. 거의 사용하지 않음. (이 다음에 무슨일이 일어날까나...?)
+- TRACE Web서버에 접속해서 자신에게 통신을 되돌려 받는 루프백을 발생시킨다. 보통 Max-Forwards 헤더 필드를 추가한다. 거의 사용하지 않음. `이 다음에 무슨일이 일어날까나...?`
   ```
   TRACE / HTTP/1.1
   Host: hackr.jp
   Max-Forwards: 2
   ```
 
-- CONNECT 프록시에 터널 접속 확립을 요구함으로써 TCP 통신을 터널링 시키기 위해 사용한다. (잠깐 지나갈게!)
+- CONNECT 프록시에 터널 접속 확립을 요구함으로써 TCP 통신을 터널링 시키기 위해 사용한다. `잠깐 지나갈게!`
   ```
   CONNECT proxy.hackr.jp:8080 HTTP/1.1
   Host: proxy.hackr.jp
