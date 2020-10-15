@@ -112,3 +112,12 @@ HTTP/1.1 에서 사용할 수 있는 메소드부터 살펴보자
   CONNECT proxy.hackr.jp:8080 HTTP/1.1
   Host: proxy.hackr.jp
   ```
+
+---
+
+# Request Message
+
+|메세지헤더|
+|:---:|
+|개행문자[CR+LF]|
+|메세지바디|
