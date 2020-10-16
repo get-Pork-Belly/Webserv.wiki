@@ -83,7 +83,7 @@
 
 
 
-#### nginx port와 host
+## nginx port(listen)와 host(server_name)
 
 - nginx의 설정파일에서 `port`을 관리하는 지시어는 `listen` 이고, `host`를 관리하는 지시어는 `server_name` 입니다.
 
