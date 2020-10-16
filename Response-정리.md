@@ -10,6 +10,15 @@
 
 3) 응답 본문(생성되었다면)
 
+<details><summary>메시지 vs 엔티티, 메세지 바디 vs 엔티티 바디</summary><blockquote>
+
+## 메시지 vs 엔티티
+- 메시지
+  - HTTP 통신의 기본 단위로 옥텟 시퀀스로 구성되고 통신을 위해서 전송된다.
+- 엔티티
+  - 리퀘스트와 리스폰스의 페이로드(payload, 부가물)로 전송되는 정보로 엔티티 헤더 필드와 엔티티 바디로 구성된다.
+
+
 ## Entity body 와 Message body 의 차이점
 
 > The message-body differs from the entity-body only when a transfer-coding has been applied, as indicated by the Transfer-Encoding header field
@@ -19,6 +28,10 @@
 [참고1]([https://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html](https://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html))
 
 [참고2]([https://velog.io/@koseungbin/HTTP-Message](https://velog.io/@koseungbin/HTTP-Message))
+
+
+
+</blockquote></details>
 
 ## 응답 엔터티
 
