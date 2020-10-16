@@ -14,7 +14,7 @@
 
 > The message-body differs from the entity-body only when a transfer-coding has been applied, as indicated by the Transfer-Encoding header field
 
-기본적으로 둘을 동일하지만 Transfer-encoding을 쓸 경우엔 Entity body의 내용이 변하기 때문에 Message body와 달라진다.
+기본적으로 둘을 동일하지만 Transfer-coding을 쓸 경우엔 Entity body의 내용이 변하기 때문에 Message body와 달라진다.
 
 [참고1]([https://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html](https://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html))
 
