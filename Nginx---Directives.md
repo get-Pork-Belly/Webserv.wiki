@@ -85,7 +85,8 @@
 
 ## nginx port(listen)와 host(server_name)
 
-- nginx의 설정파일에서 `port`을 관리하는 지시어는 `listen` 이고, `host`를 관리하는 지시어는 `server_name` 입니다.
+- nginx의 설정파일에서 `listen`으로 서버의 포트를 지정할 수 있고, `server_name`으로 도메인의 이름을 지정할 수 있습니다. 
+  - 도메인 이름을 이용해서 리퀘스트의 호스트 정보에 따라 각 서버(가상 호스트)에 접근할 수 있습니다. 
 
 - 두 서버가 있다고 가정하겠습니다.
   - 두 서버의 `listen`과 `server_name`은 동일 할 수 있습니다.
