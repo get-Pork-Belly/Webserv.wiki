@@ -38,9 +38,7 @@
 만약 트랜잭션이 응답 본문을 생성한다면, 그 내용을 응답 메시지와 함께 돌려보낸다. 만약 본문이 있다면, 응답 메시지는 주로 다음을 포함한다.
 
 - 응답 본문의 MIME 타입을 서술하는 Content-Type 헤더
-
-    [MIME란?]([https://server-talk.tistory.com/183](https://server-talk.tistory.com/183))
-
+  - [MIME란?](https://server-talk.tistory.com/183)
 - 응답 본문의 길이를 서술하는 Content-Length 헤더
 - 실제 응답 본문의 내용
 
