@@ -47,11 +47,55 @@ CGI를 대체하는 대부분의 기술들은 CGI의 이 단점을 해결하기 
 
 환경변수에 저장할 수 있는 문자열의 크기가 한정되기 때문에 POST 방식이 권장된다.
 
+### CGI 환경변수
+
+- AUTH_TYPE 
+  - 인증 타입. 
+  - 만약 client가 액세스에 인증이 필요한 경우, Request Authorization header 필드의 `auth-scheme` 토큰을 바탕으로 값을 셋팅해야한다. 
+  - ex) BASIC, DIGEST
+- CONTENT_LENGTH
+  - request body의 길이. decimal number of octets로 나타낸다. 만약 request body가 없으면 NULL 값으로 셋팅한다.
+  - request message-body가 있을 때만 셋팅되어야하며, transfer-coding이나 content-coding을 제거한 후의 값으로 셋팅되어야한다.
+  - 길이를 모르면 -1로 셋팅된다.
+- CONTENT_TYPE
+  - Request 받은 request body의 mime.type을 셋팅한다.
+  - 만약 Request에 CONTENT_TYPE 헤더가 존재한다면, 무조건 이 환경변수를 셋팅해야한다. 그러나 CONTENT_TYPE 헤더가 존재하지 않는다면, 올바른 콘텐츠 타입을 추론하거나 이 환경변수를 생략해버려야한다.
+- GATEWAY_INTERFACE
+  - 서버의 CGI 타입과 개정레벨을 나타낸다.
+  - 형식: `CGI/revision`
+- PATH_INFO
+  - 클라이언트에 의해 전달되는 추가 PATH 정보. 이 환경변수를 이용하여 스크립트를 부를 수 있다.
+- PATH_TRANSLATED
+  - PATH_INFO에 나타난 가상 경로(path)를 실제의 물리적인 경로로 바꾼 값.
+- QUERY_STRING
+  - GET 방식에서 URL의 뒤에 나오는 정보를 저장하거나 폼입력 정보를 저장한다. (POST 방식은 제외)
+- REMOTE_ADDR
+  - 클라이언트의 IP 주소
+- REMOTE_IDENT
+  - 클라이언트의 호스트 이름
+- REMOTE_USER
+  - 서버가 사용자 인증을 지원하고, 스크립트가 그 확인을 요청한다면, 이것이 확인된 사용자 이름이 된다.
+- REQUEST_METHOD
+  - HTML 폼이 사용하는 메쏘드. 보통 GET이나 POST이다.
+- REQUEST_URI
+  - 
+- SCRIPT_NAME
+  - 
+- SERVER_NAME
+  - 서버의 호스트 이름과 DNS alias 혹은 IP address
+- SERVER_PORT
+  - 클라이언트 요청을 보내는 포트 번호.
+- SERVER_PROTOCOL
+  - 클라이언트 요청이 사용하는 프로토콜. 보통 HTTP 1.0 혹은 HTTP 1.1
+- SERVER_SOFTWARE
+  - 웹서버의 이름과 버전을 나타낸다.
+  - 형식: `이름/버전`
+
+
 ### 참고
 
 - [CGI의 개념](https://qaos.com/sections.php?op=viewarticle&artid=194)
-
 - [위키백과](https://ko.wikipedia.org/wiki/%EA%B3%B5%EC%9A%A9_%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4_%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4)
-
 - [나무위키](https://namu.wiki/w/Common%20Gateway%20Interface)
 - [sharkynara 블로그](http://sharkynara.egloos.com/1113920)
+- [whoishostingthis.com](https://www.whoishostingthis.com/compare/cgi-access/variables/)
