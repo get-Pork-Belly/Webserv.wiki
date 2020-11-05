@@ -144,7 +144,7 @@
 - [`Last-Modified`](https://developer.mozilla.org/ko/docs/Web/HTTP/Headers/Last-Modified)
   - 가장 마지막 수정된 날짜와 시각을 담고 있다. 
   - 캐싱을 위한 정보다.
-  - 저장된 리소스가 이전과 같은지 유혀성 검사자로 사용된다.
+  - 저장된 리소스가 이전과 같은지 유효성 검사자로 사용된다.
 
 ##### 그 외
 
