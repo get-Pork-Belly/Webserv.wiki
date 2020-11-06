@@ -60,7 +60,8 @@
 - [`Content-Language`](https://developer.mozilla.org/ko/docs/Web/HTTP/Headers/Content-Language)
   - 해당 개체와 가장 잘 어울리는 사용자 언어.
   - 청중을 위한 언어를 설명하기 위해 사용되는데, 사용자가 선호하는 언어에 따라 사용자를 구분하도록 해준다.
-  - 잘 모르겠다... 계속 알아보자.
+  - [w3.org](https://www.w3.org/International/questions/qa-http-and-lang)를 참고하자.
+  - HTTP의 lang 설정을 읽을 수 있어야한다.
 - [`Content-Length`](https://developer.mozilla.org/ko/docs/Web/HTTP/Headers/Content-Length)
   - 수신자에게 보내지는, 바이트 단위를 가지는 개체 본문의 크기를 나타낸다.
 
