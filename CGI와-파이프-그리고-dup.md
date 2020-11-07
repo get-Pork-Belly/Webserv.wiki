@@ -46,11 +46,15 @@ pid = fork();	// 자식 프로세스가 생김.
 if (pid == 0)	// 자식 프로세스 == CGI 프로세스
 {
     // execve를 하기전에 먼저 STDIN과 STDOUT을 pipe의 꼭두각시로 만들자.
-    dup2(pipe_fd[0], STDIN_FILENO);	// 자식프로세스의 STDIN은 이제 pipe_fd[0] 이 된다.
-    dup2(pipe_fd[1], STDOUT_FILENO); // 자식프로세스의 STDOUT은 이제 pipe_fd[1] 이 된다.
+    // 자식프로세스의 STDIN은 이제 pipe_fd[0] 이 된다.
+    dup2(pipe_fd[0], STDIN_FILENO);
+    // 자식프로세스의 STDOUT은 이제 pipe_fd[1] 이 된다.
+    dup2(pipe_fd[1], STDOUT_FILENO);
     
     // 아래의 함수를 실행시키면 자식 프로세스는 이제 자식이 아닌 별개의 프로세스 CGI 프로세스가 된다.
-    // 그리고 아래의 프로세스에서는 STDIN으로 데이터를 읽는다고 생각하지만 실제로는 부모가 파이프에 입력한 값을 pipe_fd[0]으로 읽게될 것이고 STDOUT으로 데이터를 출력하지만 실제로는 pipe_fd[1]을 통해 부모에게 전송이 된다.
+    // 그리고 아래의 프로세스에서는 STDIN으로 데이터를 읽는다고 생각하지만 
+    // 실제로는 부모가 파이프에 입력한 값을 pipe_fd[0]으로 읽게될 것이고
+    // STDOUT으로 데이터를 출력하지만 실제로는 pipe_fd[1]을 통해 부모에게 전송이 된다.
     execve(cgi_path, argv, envp);
 }
 ```
