@@ -104,6 +104,8 @@
 
 - [`Accept-Language`](https://developer.mozilla.org/ko/docs/Web/HTTP/Headers/Accept-Language)
   - 어떤 언어를 클랑언트가 이해할 수 있는지, 그리고 지역 설정 중 어떤 것이 더 선호되는지를 알려준다.
+  - 이 헤더를 통해 감지된 언어가 좋지 않은 사용자 경험을 유발할 수도 있으므로 사이트 설계자는 해당 헤더 값을 맹신해서는 안된다.
+  - [참고](https://developer.mozilla.org/ko/docs/Web/HTTP/Content_negotiation)
 
 ##### 보안 헤더
 
