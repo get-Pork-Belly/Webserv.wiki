@@ -100,6 +100,7 @@
 - [`Accept-Charset`](https://developer.mozilla.org/ko/docs/Web/HTTP/Headers/Accept-Charset)
   - 클라이언트가 이해할 수 있는 캐릭터셋이 무엇인지를 알려준다.
   - [`컨텐츠 협상`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation) 을 사용하여, 서버는 제안된 것 중 하나를 선택하고 사용하며 [`Content-Type`](https://developer.mozilla.org/ko/docs/Web/HTTP/Headers/Content-Type) 응답 헤더를 통해 서택된 캐릭터셋을 클라이언트에게 알려준다.
+  - UTF-8이 현재는 잘 지원되고 있고 인코딩 캐릭터로써 선호하는 방식이 되고 있는 상황에서, 더 적은 설정 기반의 엔트로피(불확실성)를 통해 좀 더 나은 개인정보 보호를 보장하기 위해, 대부분의 브라우저들은 Accept-Charset 헤더를 생략하고 있다: Internet Explorer 8, Safari 5, Opera 11 그리고 Firefox 10은 이 헤더를 폐기했다(!)
 
 - [`Accept-Language`](https://developer.mozilla.org/ko/docs/Web/HTTP/Headers/Accept-Language)
   - 어떤 언어를 클랑언트가 이해할 수 있는지, 그리고 지역 설정 중 어떤 것이 더 선호되는지를 알려준다.
