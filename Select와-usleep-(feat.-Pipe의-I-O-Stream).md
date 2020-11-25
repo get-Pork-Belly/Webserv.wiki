@@ -133,7 +133,7 @@ sendResponse를 끝마치고 나서 곧장 sendDataToCGI 함수로 들어가게 
 
 위처럼 pipe fd와 client fd의 READ/WRITE 들을 청기백기 하듯이 가지고 놀아주면 해결된다.
 
-이렇게 select로 변경사항들을 감지해주면, usleep 없이 버퍼가 비워지고 채워지는 시간이 최적화된다.
+이렇게 select로 변경사항들을 감지해주면, usleep 없이 버퍼가 비워지고 채워지는 시간들을 보장할 수 있게 된다.
 
 문제 해결!
 
