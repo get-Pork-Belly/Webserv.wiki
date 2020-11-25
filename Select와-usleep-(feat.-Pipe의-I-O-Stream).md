@@ -108,7 +108,7 @@ sendResponse를 끝마치고 나서 곧장 sendDataToCGI 함수로 들어가게 
   -> 22번 fd: read 0 write 0
 
 3. sendDataToCGI
-  write 성공 시 read_fd_from_cgi READ set & client_fd READ clear & `write_fd_to_cgi WRITE clear`
+  write 성공 시 read_fd_from_cgi READ set & client_fd READ clear & write_fd_to_cgi WRITE clear
   -> 8번  fd: read 0 write 0
   -> 21번 fd: read 0 write 0
   -> 22번 fd: read 1 write 0
@@ -120,7 +120,7 @@ sendResponse를 끝마치고 나서 곧장 sendDataToCGI 함수로 들어가게 
   -> 22번 fd: read 0 write 0
 
 5. sendResponse
-  write 성공 시 client_fd WRITE clear & ~~read_fd_from_cgi READ set~~ write_fd_to_cgi WRITE set
+  write 성공 시 client_fd WRITE clear & write_fd_to_cgi WRITE set
   -> 8번  fd: read 0 write 0
   -> 21번 fd: read 0 write 1
   -> 22번 fd: read 0 write 0
