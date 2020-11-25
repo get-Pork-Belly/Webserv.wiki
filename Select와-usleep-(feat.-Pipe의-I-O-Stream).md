@@ -60,7 +60,7 @@ pipe의 입출력 스트림은 (출구만 다를 뿐) 서로 연결되어 있고
 3. sendDataToCGI
   write 성공 시 read_fd_from_cgi READ set & client_fd READ clear
   -> 8번  fd: read 0 write 0
-  -> 21번 fd: read 0 write 0
+  -> 21번 fd: read 0 write 1
   -> 22번 fd: read 1 write 0
 
 4. readDataFromCGI
@@ -84,4 +84,57 @@ pipe의 입출력 스트림은 (출구만 다를 뿐) 서로 연결되어 있고
 위와 같은 상태로 진행된다.
 
 주목해야 할 것은 바로 4번 프로세스.
-write_fd_to_cgi 는 계속 WRITE셋이 올라가 있기 때문에
+write_fd_to_cgi 는 계속 WRITE셋이 올라가 있기 때문에 client_fd가 WRITE일 때
+sendResponse를 끝마치고 나서 곧장 sendDataToCGI 함수로 들어가게 된다.
+
+이것이 바로 usleep이 필요했던 이유였다.
+
+이 짧은 시간동안, receiveDataFromCGI 함수에서 채워진 read_fd_from_cgi 파이프의 입출력스트림이 비워지기 전에
+
+반대쪽 출구에서 같은 입출력스트림에 write_fd_to_cgi 파이프가 데이터를 write해버리는 상황이 발생하게 되는 것이다.
+
+파이프에서는 입출력스트림이 연결되어 있다는 것, 즉 한 스트림을 공유하고 있기 때문에 버퍼가 비워지는 시간을 보장하지 않았어서 문제가 생기는 것이었다...
+
+따라서 write_fd_from_cgi 역시 셀렉트를 거치게 변경하였다.
+```
+1. forkAndExecute 함수 실행
+  -> 8번  fd: read 1 write 0
+  -> 21번 fd: read 0 write 0
+  -> 22번 fd: read 0 write 0
+
+2. write_fd_to_cgi -> WRITE set
+  -> 8번  fd: read 1 write 0
+  -> 21번 fd: read 0 write 1
+  -> 22번 fd: read 0 write 0
+
+3. sendDataToCGI
+  write 성공 시 read_fd_from_cgi READ set & client_fd READ clear & `write_fd_to_cgi WRITE clear`
+  -> 8번  fd: read 0 write 0
+  -> 21번 fd: read 0 write 0
+  -> 22번 fd: read 1 write 0
+
+4. readDataFromCGI
+  read 성공 시 read_fd_from_cgi READ clear & client_fd WRITE set
+  -> 8번  fd: read 0 write 1
+  -> 21번 fd: read 0 write 0
+  -> 22번 fd: read 0 write 0
+
+5. sendResponse
+  write 성공 시 client_fd WRITE clear & ~~read_fd_from_cgi READ set~~ write_fd_to_cgi WRITE set
+  -> 8번  fd: read 0 write 0
+  -> 21번 fd: read 0 write 1
+  -> 22번 fd: read 0 write 0
+
+6. sendDataToCGI
+7. readDataFromCGI
+8. sendResponse
+...
+```
+
+위처럼 pipe fd와 client fd의 READ/WRITE 들을 청기백기 하듯이 가지고 놀아주면 해결된다.
+
+이렇게 select로 변경사항들을 감지해주면, usleep 없이 버퍼가 비워지고 채워지는 시간이 최적화된다.
+
+문제 해결!
+
+끝.
